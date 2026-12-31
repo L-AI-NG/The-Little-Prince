@@ -1,0 +1,88 @@
+:root {
+  background: #241b16;
+  color: #fff2d5;
+  color-scheme: dark;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+body { margin: 0; }
+
+.geographer-office {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.office-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 55%;
+  animation: enter-office .6s ease-out both;
+}
+
+.office-hotspot {
+  position: absolute;
+  top: var(--hotspot-y);
+  left: var(--hotspot-x);
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  width: var(--hotspot-width);
+  height: var(--hotspot-height);
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  background: transparent;
+  color: #ffedc2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.office-hotspot[hidden] { display: none; }
+.office-hotspot:hover, .office-hotspot:focus-visible {
+  outline: none;
+  border-color: #ffe2a7a8;
+  box-shadow: inset 0 0 1rem #ffd18838;
+}
+
+@media (orientation: portrait) {
+  .geographer-office::before {
+    position: absolute;
+    inset: -2rem;
+    background: linear-gradient(#1d1715b8, #201712bc), url("office-v2.jpg") 54% 55% / cover;
+    filter: blur(14px);
+    content: "";
+  }
+  .office-scene { object-fit: contain; object-position: center; }
+}
+
+@keyframes enter-office {
+  from { opacity: 0; transform: scale(1.025); }
+}
+
+.office-home {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  padding: .55rem .9rem;
+  border: 1px solid #ffdfaa66;
+  border-radius: .3rem;
+  background: #2c2119db;
+  color: inherit;
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.office-home:hover { text-decoration: underline; text-underline-offset: .2em; }
+.office-home:focus-visible { outline: 2px solid #fff1d1; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .office-scene { animation: none; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先用 HTML 搭一个博客 · 折页</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="brand" href="../index.html">折页<span aria-hidden="true">.</span></a>
+    <nav aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../archives.html">归档</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+  <main class="frame">
+    <article>
+      <header class="article-header">
+        <p class="article-meta"><span class="category">建站笔记</span> <time datetime="2026-12-28">2026 年 12 月 28 日</time></p>
+        <h1>先用 HTML 搭一个博客</h1>
+      </header>
+      <div class="prose">
+        <p>博客的第一版从三个入口开始。首页展示新文章，归档按年份整理旧文章，关于页介绍这里写什么。每篇文章有自己的链接，方便收藏和分享。</p>
+        <h2>把文章和样式分开放</h2>
+        <p>每篇文章放在 <code>posts/</code> 目录里，各个页面共用一份样式表。增加新文章时，复制一篇现有文章，修改标题、日期和正文，然后在首页和归档补上链接。</p>
+        <h2>用真实内容检查页面</h2>
+        <p>在手机上打开一篇带有小标题和长段落的文章，检查文字是否好读，再从文章页回到归档。文章多起来以后，可以根据实际的更新频率决定是否引入静态站点生成器或写作后台。</p>
+        <p><a href="../archives.html">← 返回归档</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer frame">折页 · 个人博客</footer>
+</body>
+</html>

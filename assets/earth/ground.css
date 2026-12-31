@@ -1,0 +1,8 @@
+:root {
+  --earth-ground: 84%;
+  --earth-landing-x: 60%;
+}
+
+.flight[data-destination="earth"] .flight-arrival, .landscape img {
+  object-position: var(--landmark-x, 50%) var(--earth-ground);
+}

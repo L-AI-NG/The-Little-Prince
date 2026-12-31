@@ -1,0 +1,283 @@
+@font-face {
+  font-family: "Poem Local Xingkai";
+  src: local("STXingkai"), local("华文行楷"), local("Xingkai SC");
+}
+
+@font-face {
+  font-family: "Poem Brush";
+  src: url("poem-hanzi.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poem Script";
+  src: url("poem-latin.woff2") format("woff2");
+}
+
+.poem-rose {
+  position: absolute;
+  left: var(--rose-x);
+  top: var(--rose-y);
+  width: clamp(2.65rem, 6svh, 4rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: radial-gradient(circle, #efac3a21, transparent 67%);
+  box-shadow: 0 0 11px #ffcd6f27;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.poem-rose:hover, .poem-rose:focus-visible {
+  border-color: #ffe6a9b8;
+  background-color: #eab94a24;
+  box-shadow: 0 0 14px #ffce79a0;
+}
+
+.poem-rose[data-bloom]::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(var(--bloom-size) * 1.23);
+  aspect-ratio: 1;
+  background: url("garden-bloom.png") center / cover;
+  mask-image: radial-gradient(#000 42%, #000d 61%, transparent 72%);
+  transform: translate(-50%, -50%) rotate(var(--bloom-turn, 0deg));
+  content: "";
+  pointer-events: none;
+}
+
+.poem-rose[data-bloom="1"] { --bloom-turn: -24deg; }
+.poem-rose[data-bloom="2"] { --bloom-turn: 28deg; }
+.poem-rose[data-bloom="3"] { --bloom-turn: -10deg; }
+.poem-rose[data-bloom="4"] { --bloom-turn: 15deg; }
+
+.poem-ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ground-petal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.ground-petal[hidden] { display: none; }
+.ground-petal:disabled { pointer-events: none; }
+
+.ground-petal img {
+  width: var(--petal-size);
+  height: auto;
+  transform: rotate(var(--petal-twist)) scaleY(.67);
+  filter: drop-shadow(1px 2px 1px #7437229e);
+  pointer-events: none;
+}
+
+.ground-petal:hover img, .ground-petal:focus-visible img, .ground-petal.is-selected img {
+  filter: drop-shadow(0 0 3px #ffd991d1) brightness(1.13);
+}
+
+.ground-petal:focus-visible { outline: 1px dashed #ffeeaa; }
+
+.ground-petal:hover::after, .ground-petal:focus-visible::after {
+  position: absolute;
+  bottom: 78%;
+  padding: .05rem .32rem;
+  border-radius: .2rem;
+  background: #3e2116d9;
+  color: #fff1d0;
+  font: .74rem/1.35 system-ui, sans-serif;
+  content: attr(data-number);
+  pointer-events: none;
+}
+
+.poem-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #282218;
+  color: #fff3d8;
+}
+
+.poem-dialog::backdrop { background: #231711; }
+.poem-stage { position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; }
+.poem-palm { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+.poem-optics {
+  position: absolute;
+  z-index: 1;
+  left: var(--lens-x);
+  top: var(--lens-y);
+  width: var(--lens-diameter);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.poem-crystal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.poem-crystal:active { cursor: grabbing; }
+.poem-crystal:focus-visible { outline: 2px dashed #ffedbd; outline-offset: 4px; }
+
+.poem-grip {
+  position: absolute;
+  z-index: 2;
+  left: -16%;
+  top: 50%;
+  width: 510%;
+  height: auto;
+  transform: translateY(-48%);
+  filter: sepia(.26) saturate(1.35) brightness(1.06) drop-shadow(0 .25rem .35rem #48250a57);
+  mask-image: linear-gradient(90deg, #000 76%, transparent);
+  pointer-events: none;
+}
+
+.poem-optics.is-stowed .poem-grip,
+.poem-optics.is-stowed .poem-crystal { visibility: hidden; }
+
+.poem-hand {
+  position: absolute;
+  z-index: 3;
+  inset: -20% auto auto 94%;
+  width: 110%;
+  height: 140%;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.poem-hand:focus-visible { outline: 2px dashed #ffedbd; }
+.poem-optics.is-stowed .poem-hand { left: 76%; }
+
+.poem-crystal::before {
+  position: absolute;
+  inset: 8% 3% -2% 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 64% 79%, #d494456b 6%, transparent 54%);
+  box-shadow: .55rem .85rem 1.1rem #6130167a;
+  transform: rotate(-13deg) scaleY(.93);
+  content: "";
+  pointer-events: none;
+}
+
+.poem-glass {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffe4aaaf;
+  border-radius: 50%;
+  background: #c79152;
+  pointer-events: none;
+}
+
+.poem-crystal::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 44% 17%, #fffbe6eb 0%, #ffeab874 7%, transparent 17%),
+    radial-gradient(ellipse at 55% 11%, #fff4cdba 0%, #ffefc43b 4%, transparent 10%),
+    radial-gradient(ellipse at 69% 78%, #ffe7a85a 0%, transparent 22%),
+    radial-gradient(circle at 69% 72%, #fff4cea8 0 .8%, #e9be771a 1.2%, transparent 2.6%),
+    radial-gradient(circle at 75% 65%, #ffeabb83 0 .55%, transparent 1.8%),
+    radial-gradient(ellipse at 34% 29%, transparent 45%, #995c334f 76%, #5b2a1a93 100%),
+    radial-gradient(circle at 54% 51%, transparent 67%, #ffedaf53 87%, #fbd193d1 97%);
+  box-shadow: inset -.38rem -.42rem .75rem #713b246e, inset .22rem .19rem .48rem #fff1c6ae;
+  content: "";
+  pointer-events: none;
+}
+
+.poem-control, .poem-close {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #fff0c57d;
+  border-radius: 50%;
+  background: #35261de8;
+  color: inherit;
+  font: 1.4rem/1 Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.poem-close {
+  position: absolute;
+  z-index: 2;
+  top: max(.85rem, env(safe-area-inset-top));
+  right: max(.85rem, env(safe-area-inset-right));
+}
+
+.poem-status {
+  position: absolute;
+  inset: auto 0 2rem;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 1px 4px #251511;
+}
+
+.poem-pages {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.poem-pages p {
+  margin: 0 0 .5rem;
+  font-size: .83rem;
+  text-shadow: 0 1px 3px #251511, 0 0 8px #251511;
+}
+
+.poem-pages div { display: flex; align-items: center; justify-content: center; gap: .55rem; }
+.poem-pages button { pointer-events: auto; }
+.poem-control:disabled { opacity: .4; cursor: default; }
+.poem-count { min-width: 4rem; font-variant-numeric: tabular-nums; font-size: .9rem; text-shadow: 0 1px 5px #251511; }
+
+.poem-transcript {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-wrap;
+}
+
+

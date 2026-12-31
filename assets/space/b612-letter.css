@@ -1,0 +1,126 @@
+@font-face {
+  font-family: "Letter Handwriting";
+  src: url("la-belle-aurore.woff2") format("woff2");
+  font-display: swap;
+}
+
+.envelope {
+  z-index: 1;
+  top: 5.5%;
+  left: 45%;
+  width: 14%;
+  aspect-ratio: 1.5;
+  border-radius: 2px;
+  background:
+    linear-gradient(146deg, transparent 49%, #80654e80 50%, transparent 52%) right,
+    linear-gradient(34deg, transparent 49%, #80654e80 50%, transparent 52%) left,
+    #e0c18d;
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 14px #120c0690;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.b612.is-delivering .prince { animation: offer-letter .85s ease both; }
+.b612.is-delivering .rose img { animation: sway-rose .65s ease both; }
+.b612.is-delivering .envelope { animation: deliver-envelope .9s ease both; }
+
+@keyframes offer-letter {
+  36%, 76% { transform: translate(3%, -1%) rotate(3deg); }
+}
+
+@keyframes sway-rose {
+  30% { transform: rotate(-5deg); }
+  70% { transform: rotate(3deg); }
+}
+
+@keyframes deliver-envelope {
+  0%, 12% { opacity: 0; transform: translate(-40%, 20%) scale(.65) rotate(-20deg); }
+  30% { opacity: 1; transform: translate(-12%, -18%) scale(.9) rotate(-13deg); }
+  72% { opacity: 1; transform: translate(38%, -82%) scale(1.25) rotate(5deg); }
+  100% { opacity: 0; transform: translate(50%, -100%) scale(1.6) rotate(0); }
+}
+
+.letter {
+  width: min(42rem, calc(100% - 1.5rem), 127svh);
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: #493123;
+}
+
+.letter[open]::backdrop {
+  background: #070913b8;
+  animation: darken-sky .48s .46s both;
+}
+
+@keyframes darken-sky {
+  from { opacity: 0; }
+}
+
+.letter-paper {
+  position: relative;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 3 / 2;
+  padding: 9% 7% 4% 51%;
+  background: #e6c791 url("rose-letter-paper.jpg") center / cover;
+  border-radius: 1.9% .45% 1.6% .6% / .7% 1.3% .5% 1.4%;
+  box-shadow: 0 18px 55px #070a12ba;
+  transform-origin: center 70%;
+  container-type: inline-size;
+}
+
+.letter[open] .letter-paper { animation: unfold-paper .65s .65s cubic-bezier(.22,.72,.22,1) both; }
+.letter[open] .letter-message { animation: ink-appears .35s .88s both; }
+
+@keyframes unfold-paper {
+  0% { opacity: 0; transform: translateY(3rem) scale(.42,.12) rotate(-5deg); }
+  30% { opacity: 1; }
+  100% { transform: none; }
+}
+
+@keyframes ink-appears {
+  from { opacity: 0; }
+}
+
+.letter-message {
+  margin: 0;
+  font: 400 clamp(1.125rem, 14cqw, 2.6rem)/1.22 "Letter Handwriting", "Segoe Script", cursive;
+  text-shadow: 0 0 .35px currentColor;
+  transform: rotate(-3deg);
+}
+
+.letter-message span { display: block; white-space: nowrap; }
+.letter-message span:nth-child(2) { margin-left: .38em; }
+.letter-message span:nth-child(3) { margin-left: .68em; }
+
+.letter-close {
+  position: absolute;
+  top: .25rem;
+  right: .35rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: #715038;
+  font: 1.25rem/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.letter-close:hover { background: #80583218; }
+.letter-close:focus-visible { outline: 2px solid currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .b612.is-delivering .prince,
+  .b612.is-delivering .rose img,
+  .b612.is-delivering .envelope,
+  .letter[open]::backdrop,
+  .letter[open] .letter-paper,
+  .letter[open] .letter-message { animation: none; }
+}
