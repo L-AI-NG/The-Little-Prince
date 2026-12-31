@@ -56,16 +56,3 @@
 4. 在本地打开归档和新页面，确认导航和文章链接可以访问。
 
 站名暂用「折页」。可以在各 HTML 页的标题中替换站名，并在 `about.html` 修改简介。归档、关于和文章页共用 `assets/style.css`。
-
-## 发布到 GitHub Pages
-
-1. 登录 GitHub，选择 **New repository**。仓库名可用 `laing-pages`，可见性选择 **Public**。创建空仓库即可。
-2. 在空仓库页面点 **uploading an existing file**。已有文件的仓库使用 **Add file → Upload files**。
-3. 打开本机的 `E:\CC\LAING\pages`，把文件夹内的所有文件和子目录拖到上传区，然后点 **Commit changes**。确认仓库根目录直接显示 `index.html`、`assets/`、`posts/` 和 `.nojekyll`。
-4. 打开仓库的 **Settings → Pages**。在 **Build and deployment** 下把 **Source** 设为 **Deploy from a branch**，选择 `main` 和 `/(root)`，点击 **Save**。
-5. 等部署成功后，从 **Settings → Pages** 点 **Visit site**。普通项目的地址形如 `https://你的用户名.github.io/laing-pages/`。在 **Actions** 中可查看部署状态。
-6. 打开线上首页，检查两条候鸟航线、玫瑰诗歌、地球仪和官方地图。以后把更新提交到同一分支，GitHub Pages 会重新部署。
-
-上传页若遗漏 `.nojekyll`，用 **Add file → Create new file** 在仓库根目录补建。GitHub 网页上传的单文件上限为 25 MiB，每批最多 100 个文件。当前发布目录的文件均符合限制。
-
-[GitHub 网页上传文档](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [GitHub Pages 发布来源设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
