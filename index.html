@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="折页是一颗安静的星球。">
+  <title>折页</title>
+  <link rel="preload" href="assets/space/rose-letter-paper.jpg" as="image">
+  <link rel="stylesheet" href="assets/space/sky.css">
+  <link rel="stylesheet" href="assets/space/b612-letter.css">
+  <link rel="stylesheet" href="assets/earth/ground.css">
+  <link rel="stylesheet" href="assets/space/flight.css">
+  <script src="assets/space/sky.js" defer></script>
+  <script src="assets/space/b612-letter.js" defer></script>
+  <script src="assets/space/flight.js" defer></script>
+</head>
+<body>
+  <main class="sky" aria-label="折页 · 星空">
+    <div class="starfield" aria-hidden="true"></div>
+
+    <div class="hanging-stars" aria-hidden="true">
+      <i class="hanging-star hanging-star--left"></i>
+      <i class="hanging-star hanging-star--upper"></i>
+      <i class="hanging-star hanging-star--right"></i>
+      <i class="hanging-star hanging-star--far"></i>
+    </div>
+
+    <div class="distant-worlds" aria-hidden="true">
+      <i class="moon moon--gold"></i>
+      <i class="moon moon--sand"></i>
+      <i class="moon moon--blue"></i>
+      <i class="moon moon--copper"></i>
+      <i class="moon moon--dusk"></i>
+      <i class="moon moon--pearl"></i>
+    </div>
+
+    <div class="outer-worlds" aria-hidden="true">
+      <img class="world world--rings" src="assets/space/ringed-planet.png" width="460" height="371" alt="">
+      <img class="world world--lamp" src="assets/space/lamp-planet.png" width="349" height="547" alt="">
+    </div>
+
+    <section class="b612" aria-label="B-612 星球">
+      <img class="b612-ground" src="assets/space/b612.png" width="484" height="492" alt="">
+      <img class="prince" src="assets/space/little-prince.png" width="533" height="517" alt="">
+      <span class="envelope" aria-hidden="true"></span>
+      <button class="rose" type="button" aria-label="点击玫瑰，打开小王子的信" aria-haspopup="dialog" aria-controls="prince-letter">
+        <img src="assets/space/rose.png" width="329" height="519" alt="">
+      </button>
+    </section>
+
+    <a class="planet-portal earth-portal" href="earth.html" data-flight="earth" data-landing="assets/earth/scenes/desert.jpg" aria-label="地球，随候鸟出发">
+      <img src="assets/earth/earth.png" width="653" height="656" alt="">
+      <span aria-hidden="true">地球</span>
+    </a>
+    <a class="planet-portal geographer-portal" href="geographer.html" data-flight="geographer" data-landing="assets/geographer/landing.jpg" aria-label="地理学家的星球，随候鸟出发">
+      <img src="assets/space/map-planet.png" width="480" height="439" alt="">
+      <span aria-hidden="true">地理学家的星球</span>
+    </a>
+  </main>
+
+  <div class="flight" hidden aria-hidden="true">
+    <img class="flight-clouds" src="assets/earth/clouds.jpg" alt="">
+    <img class="flight-world" alt="" hidden>
+    <img class="flight-arrival" alt="">
+    <img class="flight-traveler" src="assets/earth/migration.png" alt="">
+  </div>
+
+  <dialog class="letter" id="prince-letter" aria-label="小王子的信" aria-describedby="letter-message">
+    <div class="letter-paper">
+      <button class="letter-close" type="button" aria-label="收起信纸" autofocus>×</button>
+      <p class="letter-message" id="letter-message" lang="en">
+        <span>To me, you will be</span>
+        <span>unique in</span>
+        <span>all the world.</span>
+      </p>
+    </div>
+  </dialog>
+</body>
+</html>

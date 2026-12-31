@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地球 · 折页</title>
+  <link rel="stylesheet" href="assets/earth/ground.css">
+  <link rel="stylesheet" href="assets/earth/earth.css">
+  <link rel="stylesheet" href="assets/earth/earth-fox.css">
+  <link rel="stylesheet" href="assets/earth/poem/rose-poem.css">
+  <script src="assets/earth/earth-walker.js" defer></script>
+  <script src="assets/earth/earth-fox.js" defer></script>
+  <script src="assets/earth/poem/poems.js" defer></script>
+  <script src="assets/earth/poem/imported-poems.js" defer></script>
+  <script src="assets/earth/poem/petal-lens.js" defer></script>
+  <script src="assets/earth/poem/petal-ground.js" defer></script>
+  <script src="assets/earth/poem/rose-poem.js" defer></script>
+  <script src="assets/earth/earth.js" defer></script>
+</head>
+<body>
+  <main class="earth-journey" aria-label="小王子的地球旅程">
+    <div class="landscapes">
+      <figure class="landscape" aria-label="沙漠">
+        <img src="assets/earth/scenes/desert.jpg" width="1672" height="941" alt="天光下，一条平坦的沙地横过金色沙丘前方">
+      </figure>
+      <figure class="landscape" aria-label="山峰" hidden>
+        <img src="assets/earth/scenes/mountains.jpg" width="1672" height="941" alt="开阔的石台俯瞰层叠的深蓝山峰">
+      </figure>
+      <figure class="landscape" data-fox="encounter" aria-label="麦田" hidden>
+        <img src="assets/earth/scenes/wheat-v3.jpg" width="1672" height="941" alt="低矮的金色麦穗铺向远处，田边是一条平坦的土路">
+      </figure>
+      <figure class="landscape landscape--forest" data-fox="companion" aria-label="林间小径" hidden>
+        <img src="assets/earth/scenes/forest-v2.jpg" width="1672" height="941" alt="林间小径掠过高大的纸雕树干，远处有一条缀着小玫瑰的藤蔓拱廊">
+      </figure>
+      <figure class="landscape landscape--garden" aria-label="玫瑰园" data-poem-garden hidden>
+        <img src="assets/earth/scenes/garden-v2.jpg" width="1672" height="941" alt="细高的纸叶和茎之间散布着小朵红玫瑰，暖光洒在平坦的花径上">
+      </figure>
+      <figure class="landscape landscape--well" aria-label="水井" hidden>
+        <img src="assets/earth/scenes/well.jpg" width="1672" height="941" alt="一口石井立在暮色中的沙地后方">
+      </figure>
+    </div>
+
+    <div class="fox" data-facing="right" data-pose="stand" role="img" aria-label="小王子的狐狸伙伴" hidden>
+      <img class="fox-stand" src="assets/earth/fox-stand.png" width="340" height="221" alt="">
+      <img class="fox-trot" src="assets/earth/fox-trot.png" width="345" height="221" alt="">
+    </div>
+
+    <div class="walker" data-pose="stand" data-facing="right" role="img" aria-label="沿地面行走的小王子">
+      <img class="walker-stand" src="assets/earth/prince-stand.png" width="300" height="362" alt="">
+      <img class="walker-stride" src="assets/earth/prince-stride.png" width="300" height="362" alt="">
+      <img class="walker-passing" src="assets/earth/prince-passing.png" width="300" height="362" alt="">
+      <img class="walker-pick" src="assets/earth/poem/prince-pick.png" width="370" height="366" alt="">
+    </div>
+
+    <nav class="journey-controls" aria-label="操控小王子">
+      <button class="journey-side journey-side--previous" type="button" aria-label="按住向左走">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button class="journey-side journey-side--next" type="button" aria-label="按住向右走">
+        <span aria-hidden="true">›</span>
+      </button>
+    </nav>
+
+    <button class="fox-tail" aria-label="呼唤麦田里的狐狸" type="button" hidden>
+      <img src="assets/earth/fox-tail.png" width="104" height="213" alt="">
+    </button>
+    <div class="poem-ground" role="group" aria-label="落在地上的花瓣" hidden></div>
+    <button class="poem-rose" type="button" data-poem="painted-memories" data-image-x="930" data-image-y="622" aria-label="《画纸记忆》的玫瑰" hidden></button>
+    <button class="poem-rose" type="button" data-poem="swordsman" data-image-x="995" data-image-y="371" aria-label="《剑客》的玫瑰" hidden></button>
+    <button class="poem-rose" type="button" data-poem="seven-seconds" data-image-x="729" data-image-y="451" aria-label="《七秒》的玫瑰" hidden></button>
+    <button class="poem-rose" type="button" data-poem="qixi-nine-years" data-image-x="934" data-image-y="125" aria-label="《七夕 九年》的玫瑰" title="七夕 九年" hidden></button>
+    <button class="poem-rose" type="button" data-poem="untitled-three" data-image-x="738" data-image-y="239" aria-label="《无题（三）》的玫瑰" title="无题（三）" hidden></button>
+    <button class="poem-rose" type="button" data-poem="time-testimony" data-image-x="887" data-image-y="267" aria-label="《时证》的玫瑰" title="时证" hidden></button>
+    <button class="poem-rose" type="button" data-poem="untitled-two" data-image-x="917" data-image-y="531" aria-label="《无题（二）》的玫瑰" title="无题（二）" hidden></button>
+    <button class="poem-rose" type="button" data-poem="remembering-jiangnan" data-image-x="804" data-image-y="529" data-bloom="1" aria-label="《忆江南》的玫瑰" title="忆江南" hidden></button>
+    <button class="poem-rose" type="button" data-poem="untitled-one" data-image-x="865" data-image-y="393" data-bloom="2" aria-label="《无题（一）》的玫瑰" title="无题（一）" hidden></button>
+    <button class="poem-rose" type="button" data-poem="not-knowing" data-image-x="800" data-image-y="148" data-bloom="3" aria-label="《不知》的玫瑰" title="不知" hidden></button>
+    <button class="poem-rose" type="button" data-poem="late-gift" data-image-x="994" data-image-y="685" data-bloom="4" aria-label="《迟到的礼物》的玫瑰" title="迟到的礼物" hidden></button>
+    <a class="earth-home" href="index.html" aria-label="返回星空">返回星空</a>
+  </main>
+
+  <dialog class="poem-dialog" aria-label="掌心的花瓣">
+    <div class="poem-stage">
+      <canvas class="poem-palm" aria-hidden="true"></canvas>
+      <div class="poem-optics" hidden>
+        <button class="poem-crystal" type="button" aria-label="水晶球。拖动或用方向键观察花瓣">
+          <canvas class="poem-glass" aria-hidden="true"></canvas>
+        </button>
+        <img class="poem-grip" src="assets/earth/poem/grip-v3.png" width="760" height="507" alt="">
+        <button class="poem-hand" type="button" aria-label="收起水晶球" title="收起水晶球"></button>
+      </div>
+      <button class="poem-close" type="button" aria-label="收起花瓣" autofocus>×</button>
+      <p class="poem-status" role="status" hidden></p>
+      <nav class="poem-pages" aria-label="翻阅花瓣" hidden>
+        <p class="poem-hint">点击右手收起水晶球 · 按住水晶球拖动</p>
+        <div>
+          <button class="poem-control poem-previous" type="button" aria-label="上一片花瓣">‹</button>
+          <output class="poem-count" aria-live="polite"></output>
+          <button class="poem-control poem-next" type="button" aria-label="下一片花瓣">›</button>
+        </div>
+      </nav>
+      <p class="poem-transcript"></p>
+    </div>
+  </dialog>
+</body>
+</html>

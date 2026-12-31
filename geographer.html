@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="远方星球上的地理学家正在办公室里编写厚厚的地理书。">
+  <title>地理学家的星球 · 折页</title>
+  <link rel="stylesheet" href="assets/geographer/office.css">
+  <link rel="stylesheet" href="assets/geographer/maps.css">
+  <script src="assets/geographer/maps/globe-terrain.js" defer></script>
+  <script src="assets/geographer/map-points.js" defer></script>
+  <script src="assets/geographer/globe.js" defer></script>
+  <script src="assets/geographer/atlas.js" defer></script>
+  <script src="assets/geographer/office.js" defer></script>
+</head>
+<body>
+  <main class="geographer-office" aria-label="地理学家的办公室">
+    <img class="office-scene" src="assets/geographer/office-v2.jpg" width="1672" height="941"
+      alt="灯光下，一位白发老人低头用羽毛笔写着厚厚的地理书。书架上排列着沉甸甸的书卷，窗外是蓝紫色的群山。"
+      fetchpriority="high">
+    <button class="office-hotspot" type="button" data-object="globe" data-x=".263" data-y=".39"
+      aria-label="查看地球仪" aria-haspopup="dialog" aria-controls="office-globe" hidden>
+    </button>
+    <button class="office-hotspot" type="button" data-object="atlas" data-x=".554" data-y=".766"
+      aria-label="翻开地理书" aria-haspopup="dialog" aria-controls="office-atlas" hidden>
+    </button>
+    <a class="office-home" href="index.html">返回星空</a>
+  </main>
+
+  <dialog class="map-dialog globe-dialog" id="office-globe" aria-label="地球仪">
+    <header class="map-header">
+      <button type="button" class="map-close" aria-label="关闭地球仪">×</button>
+    </header>
+    <div class="globe-window">
+      <div class="globe-mount">
+        <div class="globe-arm" aria-hidden="true"></div>
+        <div class="globe-face">
+          <canvas class="globe-sphere" width="400" height="400" tabindex="0" role="img"
+            aria-label="地形地球仪。拖动或按方向键旋转"></canvas>
+          <div class="map-pins globe-pins"></div>
+        </div>
+        <div class="globe-stand" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="globe-status" role="status" hidden></p>
+    <div class="globe-actions" aria-label="缩放和复位">
+      <button class="map-button" type="button" data-globe-zoom="-1" aria-label="缩小地球仪">−</button>
+      <button class="map-button" type="button" data-globe-reset aria-label="恢复初始朝向和大小">↺</button>
+      <button class="map-button" type="button" data-globe-zoom="1" aria-label="放大地球仪">＋</button>
+    </div>
+    <footer class="map-sources">
+      <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/" target="_blank" rel="noopener">Natural Earth 地形底图</a>
+      <a href="assets/geographer/maps/world-relief.jpg" target="_blank" rel="noopener">官方世界地形图原图</a>
+    </footer>
+  </dialog>
+
+  <dialog class="map-dialog atlas-dialog" id="office-atlas" aria-label="中国地势图">
+    <header class="map-header">
+      <nav class="atlas-zoom" aria-label="缩放地图">
+        <button class="map-button" type="button" data-map-zoom="-1" aria-label="缩小地图">−</button>
+        <button class="map-button" type="button" data-map-fit aria-label="适应页面">↺</button>
+        <button class="map-button" type="button" data-map-zoom="1" aria-label="放大地图">＋</button>
+      </nav>
+      <button type="button" class="map-close" aria-label="合上地理书">×</button>
+    </header>
+    <div class="atlas-window" tabindex="0" aria-label="官方地图，放大后可以拖动查看">
+      <div class="atlas-image-area">
+        <div class="atlas-sheet">
+          <img class="atlas-map" data-src="assets/geographer/maps/china-relief.jpg"
+            alt="中国地势图，含山脉、河流、省级边界、主要城市及南海诸岛附图。">
+          <div class="map-pins atlas-pins"></div>
+        </div>
+      </div>
+    </div>
+    <p class="atlas-status" role="status" hidden></p>
+    <footer class="map-sources">
+      <a class="atlas-source" href="https://bzdt.ch.mnr.gov.cn/standardmap/viewer?picId=65" target="_blank" rel="noopener">自然资源部标准地图</a>
+    </footer>
+  </dialog>
+</body>
+</html>
